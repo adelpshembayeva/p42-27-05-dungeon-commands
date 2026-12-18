@@ -101,5 +101,15 @@ public static class Actions
         Player player = game.Player;
         player.Heal(2);
         return "Вы отдохнули. Здоровье: " + player.Health + ".";
-    }   
+    }  
+        // Продажа предмета номер number. Продавать можно, только стоя на клетке торговца.
+    public static string Sell(Game game, int number)
+    {
+        Player player = game.Player;
+
+        if (!game.Map.IsShop(player.X, player.Y))
+            return "Торговца здесь нет. Он стоит на клетке $.";
+
+        return game.Shop.Sell(player, number);
+    }
 }
