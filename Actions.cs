@@ -95,4 +95,11 @@ public static class Actions
 
         return game.Shop.Buy(player, number);
     }
+        // Игрок отдыхает и восстанавливает 2 HP.
+    public static string Rest(Game game)
+    {
+        Player player = game.Player;
+        player.Heal(2);
+        return "Вы отдохнули. Здоровье: " + player.Health + ".";
+    }   
 }
